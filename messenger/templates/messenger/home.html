@@ -1,0 +1,39 @@
+{% extends 'messenger/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Система управления рассылками</h1>
+    <p class="lead">Управляйте своими email-рассылками легко и удобно</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Быстрый старт</h5>
+            </div>
+            <div class="card-body">
+                <p>1. Создайте получателей</p>
+                <p>2. Напишите сообщение</p>
+                <p>3. Создайте рассылку</p>
+                <p>4. Запустите отправку</p>
+                <a href="{% url 'messenger:mailing_create' %}" class="btn btn-primary">Создать рассылку</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Информация</h5>
+            </div>
+            <div class="card-body">
+                <p>Активные рассылки: <strong>{{ active_mailings }}</strong></p>
+                <p>Всего получателей: <strong>{{ unique_recipients }}</strong></p>
+                <p>Всего рассылок: <strong>{{ total_mailings }}</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
