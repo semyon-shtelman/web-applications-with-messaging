@@ -1,0 +1,39 @@
+{% extends 'messenger/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Мои сообщения</h2>
+
+    <a href="{% url 'messenger:message_create' %}" class="btn btn-primary mb-3">Создать сообщение</a>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Тема</th>
+                <th>Дата создания</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in message_list %}
+            <tr>
+                <td>{{ msg.subject }}</td>
+                <td>{{ msg.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'messenger:message_update' msg.pk %}" class="btn btn-sm btn-warning">
+                        Редактировать
+                    </a>
+                    <a href="{% url 'messenger:message_delete' msg.pk %}" class="btn btn-sm btn-danger">
+                        Удалить
+                    </a>
+                </td>
+             </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">Нет сообщений</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

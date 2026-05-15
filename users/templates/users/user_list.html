@@ -1,0 +1,73 @@
+{% extends 'messenger/base.html' %}
+
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Пользователи сервиса</h1>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Имя</th>
+                        <th>Фамилия</th>
+                        <th>Статус</th>
+                        <th>Дата регистрации</th>
+                        <th>Рассылок</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr class="{% if not user.is_active %}table-secondary{% endif %}">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.first_name|default:"—" }}</td>
+                        <td>{{ user.last_name|default:"—" }}</td>
+                        <td>
+                            {% if user.is_active %}
+                                <span class="badge bg-success">Активен</span>
+                            {% else %}
+                                <span class="badge bg-danger">Заблокирован</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.date_joined|date:"d.m.Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'messenger:mailing_list' %}?user_id={{ user.id }}"
+                                class="btn btn-outline-info btn-sm">
+                                рассылки пользователя
+                                {{ user.mailings.count }}
+                            </a>
+                        </td>
+                        <td>
+                            {% if perms.users.can_block_users %}
+                            <form method="post" action="{% url 'users:user_block' user.id %}">
+                                {% csrf_token %}
+                                {% if user.is_active %}
+                                <button type="submit" class="btn btn-warning btn-sm">Заблокировать</button>
+                                {% else %}
+                                <button type="submit" class="btn btn-success btn-sm">Разблокировать</button>
+                                {% endif %}
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">
+                            Нет зарегистрированных пользователей
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

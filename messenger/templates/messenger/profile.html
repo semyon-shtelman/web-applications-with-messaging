@@ -1,0 +1,81 @@
+{% extends 'messenger/base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Личный кабинет</h1>
+            <p class="text-muted">Добро пожаловать, {{ user.email }}!</p>
+        </div>
+        <a href="{% url 'messenger:mailing_create' %}" class="btn btn-primary">
+            Создать рассылку
+        </a>
+    </div>
+
+    <!-- Статистика -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <h2 class="display-4">{{success_attempts  }}</h2>
+                    <p class="mb-0">Успешных</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <h2 class="display-4">{{ failure_attempts }}</h2>
+                    <p class="mb-0">Не успешных</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white shadow-sm">
+                <div class="card-body">
+                    <h2 class="display-4">{{ total_messages }}</h2>
+                    <p class="mb-0">Сообщений</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5>Рассылки</h5>
+                    <p class="text-muted">Управление вашими рассылками</p>
+                    <a href="{% url 'messenger:mailing_list' %}" class="btn btn-outline-primary">
+                        Перейти к рассылкам →
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5>Сообщения</h5>
+                    <p class="text-muted">Управление шаблонами сообщений</p>
+                    <a href="{% url 'messenger:message_list' %}" class="btn btn-outline-primary">
+                        Перейти к сообщениям →
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5>Получатели</h5>
+                    <p class="text-muted">Управление списком получателей</p>
+                    <a href="{% url 'messenger:recipient_list' %}" class="btn btn-outline-primary">
+                        Перейти к получателям →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
